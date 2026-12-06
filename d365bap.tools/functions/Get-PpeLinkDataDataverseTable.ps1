@@ -17,27 +17,27 @@
         Exports the retrieved tables to an Excel workbook.
 
     .EXAMPLE
-        PS C:\> Get-PpeDataLinkDataverseTable -EnvironmentId "ContosoEnv"
+        PS C:\> Get-PpeLinkDataDataverseTable -EnvironmentId "ContosoEnv"
 
         Lists every Dataverse table in the environment.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
 
     .EXAMPLE
-        PS C:\> Get-PpeDataLinkDataverseTable -EnvironmentId "ContosoEnv" -Name "systemuser"
+        PS C:\> Get-PpeLinkDataDataverseTable -EnvironmentId "ContosoEnv" -Name "systemuser"
 
         Finds one Dataverse table by exact name.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
         It uses -Name "systemuser" to match one table.
 
     .EXAMPLE
-        PS C:\> Get-PpeDataLinkDataverseTable -EnvironmentId "ContosoEnv" -Name "msdyn_*"
+        PS C:\> Get-PpeLinkDataDataverseTable -EnvironmentId "ContosoEnv" -Name "msdyn_*"
 
         Finds Dataverse tables with a wildcard filter.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
         It uses -Name "msdyn_*" to match many tables.
 
     .EXAMPLE
-        PS C:\> Get-PpeDataLinkDataverseTable -EnvironmentId "ContosoEnv" -AsExcelOutput
+        PS C:\> Get-PpeLinkDataDataverseTable -EnvironmentId "ContosoEnv" -AsExcelOutput
 
         Exports every Dataverse table to an Excel workbook.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
@@ -46,9 +46,9 @@
     .NOTES
         Author: Mötz Jensen (@Splaxi)
 #>
-function Get-PpeDataLinkDataverseTable {
+function Get-PpeLinkDataDataverseTable {
 	[CmdletBinding()]
-	[OutputType('D365Bap.Tools.PpeDataLinkDataverseTable[]')]
+	[OutputType('D365Bap.Tools.PpeLinkDataDataverseTable[]')]
 	param (
 		[Parameter(Mandatory = $true)]
 		[ValidateNotNullOrEmpty()]
@@ -97,7 +97,7 @@ function Get-PpeDataLinkDataverseTable {
 			Where-Object {
 				(@($_.LogicalName, $_.EntitySetName) -like $Name)
 			} | Sort-Object -Property 'LogicalName' |
-			Select-PSFObject -TypeName "D365Bap.Tools.PpeDataLinkDataverseTable" `
+			Select-PSFObject -TypeName "D365Bap.Tools.PpeLinkDataDataverseTable" `
 				-ExcludeProperty "@odata.etag", "MetadataId" `
 				-Property "LogicalName as EntityName",
 			"LogicalName as Name",
@@ -107,7 +107,7 @@ function Get-PpeDataLinkDataverseTable {
 
 		if ($AsExcelOutput) {
 			$colResult |
-			Export-Excel -WorksheetName "Get-PpeDataLinkDataverseTable"
+			Export-Excel -WorksheetName "Get-PpeLinkDataDataverseTable"
 			return
 		}
 

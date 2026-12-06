@@ -2,9 +2,9 @@
 <Configuration>
   <ViewDefinitions>
     <View>
-            <Name>D365Bap.Tools.PpeDataLinkDataverseTable</Name>
+            <Name>D365Bap.Tools.PpeLinkDataDataverseTable</Name>
             <ViewSelectedBy>
-                <TypeName>D365Bap.Tools.PpeDataLinkDataverseTable</TypeName>
+                <TypeName>D365Bap.Tools.PpeLinkDataDataverseTable</TypeName>
             </ViewSelectedBy>
             <TableControl>
                 <TableHeaders>
