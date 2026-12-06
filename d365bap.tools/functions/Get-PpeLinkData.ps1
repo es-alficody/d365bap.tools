@@ -1,6 +1,6 @@
 ﻿<#
     .SYNOPSIS
-        Get lake detail for a Power Platform environment.
+        Get link data for a Power Platform environment.
 
     .DESCRIPTION
         Calls the island lake service and returns lake and lakehouse info. Empty on environments without a lake.
@@ -12,13 +12,13 @@
         Requests lakehouse info from the lake service.
 
     .EXAMPLE
-        PS C:\> Get-PpeLakeDetail -EnvironmentId "ContosoEnv"
+        PS C:\> Get-PpeLinkData -EnvironmentId "ContosoEnv"
 
         Shows lake detail for the environment.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
 
     .EXAMPLE
-        PS C:\> Get-PpeLakeDetail -EnvironmentId "ContosoEnv" -IncludeLakehouse
+        PS C:\> Get-PpeLinkData -EnvironmentId "ContosoEnv" -IncludeLakehouse
 
         Shows lake detail with lakehouse info.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
@@ -27,7 +27,7 @@
     .NOTES
         Author: Mötz Jensen (@Splaxi)
 #>
-function Get-PpeLakeDetail {
+function Get-PpeLinkData {
 	[CmdletBinding()]
 	[OutputType([PSCustomObject])]
 	param (

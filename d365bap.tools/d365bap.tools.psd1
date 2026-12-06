@@ -163,7 +163,7 @@
 		, 'Get-PpeCustomApi'
 		, 'Get-PpeDataLakeFolder'
 		, 'Get-PpeFnOTable'
-		, 'Get-PpeLakeDetail'
+		, 'Get-PpeLinkData'
 		, 'Get-PpeSynapseExternalTable'
 		, 'Get-PpeSynapseLinkProfile'
 		, 'Get-PpeSynapseLinkTable'

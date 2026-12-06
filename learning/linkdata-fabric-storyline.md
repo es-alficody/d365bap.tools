@@ -14,7 +14,7 @@ Read top to bottom: the order a discovery flow needs.
 | # | Concept (people language) | Current cmdlet | Candidate name(s) | Shared w/ Synapse? | State |
 |---|---|---|---|---|---|
 | 1 | Find the environment — which env, region, island | `Get-BapEnvironment` | — (keep) | ✅ shared | exists |
-| 2 | Show the lake connection — is a lake attached, which one, lakehouse info | `Get-PpeLakeDetail` | `Get-PpeFabricLink` / `Get-PpeFabricConnection` / `Get-PpeFabricDetail` / `Get-PpeFabricProfile` | fabric-only | exists — **rename OPEN, iterate here** |
+| 2 | Show the lake connection — is a lake attached, which one, lakehouse info | `Get-PpeLinkData` (renamed from `Get-PpeLakeDetail`; file+function+examples+manifest, no signature change) | fabric-only | exists, renamed — **DECIDED** |
 | 3 | Show the Fabric target — workspace/capacity, migration status, eligible or not | — (gap: `fabric/workspaces`, `fabricShortcutMigration/eligibility`, `…/status`, `…/getclientidfromep` observed) | `Get-PpeFabricInstance` (or similar) | fabric-only | gap — **PARKED to a separate conversation** |
 | 4 | List linkable Finance & Ops tables — what FnO tables can go into the link | `Get-PpeFnOTable` | `Get-PpeDataLinkFnOTable` | ✅ shared | exists — pending Data Link convention decision |
 | 5 | List linkable Dataverse tables — what Dataverse tables can go into the link | `Get-PpeOdataEntity` | `Get-PpeDataLinkDataverseTable` | ✅ shared | exists — pending same decision; note: generic cmdlet, decide wrap vs reuse |
@@ -43,7 +43,9 @@ Dataverse gives full coverage; Athena returned HTTP 500 with empty body on **eve
 ### Round 1 — rejected by user: Link / Profile / Detail
 Reason: for technical super-users, names must make sense from the ERP landscape — not internal API names. (`Get-PpeFabricLink`, `Get-PpeFabricProfile`, `Get-PpeFabricDetail` all framed the platform side, not the ERP admin's mental model.)
 
-### Round 2 — ERP-vocabulary candidates (active)
+### Round 2 — ERP-vocabulary candidates (DECIDED: `Get-PpeLinkData`)
+Round 1 rejected (platform-framed, not ERP-framed). Round 2 weighed `Get-PpeDataLink` (portal's own word; ambiguous on dual-link envs; PPAC "Data Link" wording still unverified), `Get-PpeLakeLink` (ERP word for where data lands; silent on Fabric), `Get-PpeEntityStoreLink` (native super-user concept, successor framing; longest; legacy-confusion risk). Picked `Get-PpeLinkData` — the Link data page's own name, source-neutral.
+Follow-up: step-6 `DataLinkProfile` idea now has inconsistent word order (`LinkData` vs `DataLink`) — align when step 6 is iterated. The cmdlet is still Athena-only (500s everywhere); Dataverse backing and/or Athena auth remain open.
 - `Get-PpeDataLink` — "Show the data link." The portal concept's own word; shortest; family potential with a step-6 `DataLinkProfile` (links → link details, like Solution → SolutionHistory). Open: PPAC "Data Link" wording unverified (web search inconclusive); singular is ambiguous when an env carries both Synapse and Fabric links (fpm-prod has both).
 - `Get-PpeLakeLink` — "Show the lake link." Lake = the ERP person's word for where data lands (ADLS then, OneLake now); no vendor jargon to age out. Risk: Fabric purists read shortcuts, not a lake link; says nothing Fabric-specific to a Fabric-first audience.
 - `Get-PpeEntityStoreLink` — "Show the entity-store link." Entity store is the ERP super-user's native concept (in-box operational store, Power BI direct); this link family is its successor. Risks: longest name; confusion with the legacy in-box Entity Store now being retired; means nothing to Fabric-only newcomers.
