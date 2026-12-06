@@ -20,27 +20,27 @@
         Exports the retrieved tables to an Excel workbook.
 
     .EXAMPLE
-        PS C:\> Get-PpeFnOTable -EnvironmentId "ContosoEnv"
+        PS C:\> Get-PpeLinkDataFinOpsTable -EnvironmentId "ContosoEnv"
 
         Lists every finance table in the environment.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
 
     .EXAMPLE
-        PS C:\> Get-PpeFnOTable -EnvironmentId "ContosoEnv" -Name "Cust*"
+        PS C:\> Get-PpeLinkDataFinOpsTable -EnvironmentId "ContosoEnv" -Name "Cust*"
 
         Finds finance tables with a wildcard filter.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
         It uses -Name "Cust*" to match many tables.
 
     .EXAMPLE
-        PS C:\> Get-PpeFnOTable -EnvironmentId "ContosoEnv" -IncludeSelected
+        PS C:\> Get-PpeLinkDataFinOpsTable -EnvironmentId "ContosoEnv" -IncludeSelected
 
         Lists finance tables with selected tables included.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
         It uses -IncludeSelected to include selected tables.
 
     .EXAMPLE
-        PS C:\> Get-PpeFnOTable -EnvironmentId "ContosoEnv" -AsExcelOutput
+        PS C:\> Get-PpeLinkDataFinOpsTable -EnvironmentId "ContosoEnv" -AsExcelOutput
 
         Exports every finance table to an Excel workbook.
         It uses -EnvironmentId to select the "ContosoEnv" environment.
@@ -49,7 +49,7 @@
     .NOTES
         Author: Mötz Jensen (@Splaxi)
 #>
-function Get-PpeFnOTable {
+function Get-PpeLinkDataFinOpsTable {
 	[CmdletBinding()]
 	[OutputType([PSCustomObject[]])]
 	param (
@@ -148,7 +148,7 @@ function Get-PpeFnOTable {
 
 		if ($AsExcelOutput) {
 			$colResult |
-			Export-Excel -WorksheetName "Get-PpeFnOTable"
+			Export-Excel -WorksheetName "Get-PpeLinkDataFinOpsTable"
 			return
 		}
 

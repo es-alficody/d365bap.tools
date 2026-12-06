@@ -18,7 +18,7 @@
     .eyebrow { margin-bottom: 0.5rem; color: var(--muted); font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
     h1 { margin-bottom: 1.5rem; color: var(--ink); font: 400 clamp(1.5rem, 2.4vw + 0.75rem, 2rem)/1.15 var(--serif); letter-spacing: -0.02em; }
     .scroll { overflow-x: auto; }
-    svg { display: block; width: 100%; min-width: 830px; }
+    svg { display: block; width: 100%; min-width: 870px; }
     .node-title { fill: var(--ink); font: 600 12px var(--sans); text-anchor: middle; }
     .node-sub { fill: var(--muted); font: 400 9px var(--mono); text-anchor: middle; }
     .tag-text { font: 500 7px var(--mono); text-anchor: middle; letter-spacing: 0.08em; }
@@ -33,16 +33,16 @@
     <h1>Step 4 — Finance and Ops tables</h1>
 
     <div class="scroll">
-    <svg viewBox="0 0 830 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="step4-title step4-desc">
+    <svg viewBox="0 0 870 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="step4-title step4-desc">
       <title id="step4-title">Step 4: FnO table cmdlet choice</title>
-      <desc id="step4-desc">Three ERP-worded candidates for the step-4 Finance and Ops table cmdlet: the island fnoTables catalog is still HTTP 500, while linked FnO tables are already visible via profile entities.</desc>
+      <desc id="step4-desc">The step-4 FnO-table cmdlet over the island fnoTables catalog, with linked FnO tables already visible via profile entities, while the catalog endpoint still returns HTTP 500.</desc>
       <defs>
         <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="0.8" fill="rgba(45,49,66,0.10)"/></pattern>
         <marker id="arr" markerWidth="6" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
         <marker id="arr-accent" markerWidth="6" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
       </defs>
-      <rect width="830" height="500" fill="#f5f5f5"/>
-      <rect width="830" height="500" fill="url(#dots)"/>
+      <rect width="870" height="500" fill="#f5f5f5"/>
+      <rect width="870" height="500" fill="url(#dots)"/>
 
       <!-- Zones (drawn before arrows and nodes) -->
       <rect x="40" y="80" width="250" height="200" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
@@ -78,14 +78,13 @@
       <text x="250" y="370" class="node-sub">Finance and Ops catalog</text>
 
       <!-- Node: the cmdlet decision (focal) -->
-      <rect x="620" y="150" width="170" height="76" rx="6" fill="#f5f5f5"/>
-      <rect x="620" y="150" width="170" height="76" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <rect x="620" y="150" width="210" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="620" y="150" width="210" height="76" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
       <rect x="624" y="154" width="28" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
       <text x="638" y="163" fill="#bf4520" class="tag-text">CMD</text>
-      <text x="705" y="182" class="node-title">Name the cmdlet</text>
-      <text x="705" y="196" class="node-sub">Get-PpeLinkDataFinOpsTable</text>
-      <text x="705" y="208" class="node-sub">Get-PpeDataLinkFnOTable</text>
-      <text x="705" y="220" class="node-sub">Get-PpeFnOTable</text>
+      <text x="725" y="182" class="node-title">Get-PpeLinkDataFinOpsTable</text>
+      <text x="725" y="196" class="node-sub">linkable FnO tables</text>
+      <text x="725" y="208" class="node-sub">catalog + selected</text>
 
       <!-- Node: output -->
       <rect x="620" y="260" width="170" height="64" rx="6" fill="#f5f5f5"/>
@@ -96,7 +95,7 @@
       <text x="705" y="310" class="node-sub">linkable tables</text>
 
       <!-- Legend strip -->
-      <line x1="40" y1="444" x2="790" y2="444" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <line x1="40" y1="444" x2="830" y2="444" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
       <text x="40" y="460" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
       <rect x="40" y="468" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
       <text x="60" y="476" class="legend-text">Focal</text>

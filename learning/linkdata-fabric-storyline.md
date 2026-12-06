@@ -16,7 +16,7 @@ Read top to bottom: the order a discovery flow needs.
 | 1 | Find the environment — which env, region, island | `Get-BapEnvironment` | — (keep) | ✅ shared | exists |
 | 2 | Show the lake connection — is a lake attached, which one, lakehouse info | `Get-PpeLinkData` (renamed from `Get-PpeLakeDetail`; file+function+examples+manifest, no signature change) | fabric-only | exists, renamed — **DECIDED** |
 | 3 | Show the Fabric target — workspace/capacity, migration status, eligible or not | — (gap: `fabric/workspaces`, `fabricShortcutMigration/eligibility`, `…/status`, `…/getclientidfromep` observed) | `Get-PpeFabricInstance` (or similar) | fabric-only | gap — **PARKED to a separate conversation** |
-| 4 | List linkable Finance & Ops tables — what FnO tables can go into the link | `Get-PpeFnOTable` | `Get-PpeDataLinkFnOTable` | ✅ shared | exists — pending Data Link convention decision |
+| 4 | List linkable Finance & Ops tables — what FnO tables can go into the link | `Get-PpeLinkDataFinOpsTable` (renamed from `Get-PpeFnOTable`; ERP-full `FinOps` suffix, consistent with decided `Get-PpeLinkData`) | ✅ shared | exists — **DECIDED** |
 | 5 | List linkable Dataverse tables — what Dataverse tables can go into the link | `Get-PpeOdataEntity` | `Get-PpeDataLinkDataverseTable` | ✅ shared | exists — pending same decision; note: generic cmdlet, decide wrap vs reuse |
 | 6 | Show existing Fabric links — what links exist, what they contain, shortcut state | partly `Get-PpeSynapseLinkProfile` (`LinkedToFabric` flag) | `Get-PpeDataLinkProfile` | shared (profile part) | **gap (partly)** — shortcut-level membership unconfirmed, needs lake-enabled env |
 | 7 | Show the lake folders behind it — container, CDM path, attached databases | `Get-PpeDataLakeFolder` | — | ? | **PARKED — wait until Fabric relevance is confirmed** |
@@ -50,7 +50,7 @@ Follow-up: step-6 `DataLinkProfile` idea now has inconsistent word order (`LinkD
 - `Get-PpeLakeLink` — "Show the lake link." Lake = the ERP person's word for where data lands (ADLS then, OneLake now); no vendor jargon to age out. Risk: Fabric purists read shortcuts, not a lake link; says nothing Fabric-specific to a Fabric-first audience.
 - `Get-PpeEntityStoreLink` — "Show the entity-store link." Entity store is the ERP super-user's native concept (in-box operational store, Power BI direct); this link family is its successor. Risks: longest name; confusion with the legacy in-box Entity Store now being retired; means nothing to Fabric-only newcomers.
 
-### Round 2 — step 4 candidates (active)
+### Round 2 — step 4 candidates (DECIDED: `Get-PpeLinkDataFinOpsTable`, full ERP term over the `FnO` abbreviation)
 ERP lens, same as step 2: `Get-PpeLinkDataFinOpsTable` (consistent with decided `Get-PpeLinkData`; spells out Finance & Operations instead of abbreviating FnO; longest at 26 chars), `Get-PpeDataLinkFnOTable` (user's earlier words; revives the LinkData-vs-DataLink order question), keep `Get-PpeFnOTable` (zero churn; already ERP-sensible — "Finance and operations tables" is the MS Learn term; but says nothing about Link-data membership). Note the asymmetry this round surfaces: the catalog source (Athena `fnoTables`) is unproven everywhere, while *linked* FnO tables are already visible via `entitysource=1` profile entities.
 
 ## Naming convention question (open)
