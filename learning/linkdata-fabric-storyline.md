@@ -51,7 +51,7 @@ Follow-up: step-6 `DataLinkProfile` idea now has inconsistent word order (`LinkD
 - `Get-PpeEntityStoreLink` — "Show the entity-store link." Entity store is the ERP super-user's native concept (in-box operational store, Power BI direct); this link family is its successor. Risks: longest name; confusion with the legacy in-box Entity Store now being retired; means nothing to Fabric-only newcomers.
 
 ### Round 2 — step 4 candidates (active)
-ERP lens, same as step 2: `Get-PpeLinkDataFnOTable` (consistent with decided `Get-PpeLinkData`; longest), `Get-PpeDataLinkFnOTable` (user's earlier words; revives the LinkData-vs-DataLink order question), keep `Get-PpeFnOTable` (zero churn; already ERP-sensible — "Finance and operations tables" is the MS Learn term; but says nothing about Link-data membership). Note the asymmetry this round surfaces: the catalog source (Athena `fnoTables`) is unproven everywhere, while *linked* FnO tables are already visible via `entitysource=1` profile entities.
+ERP lens, same as step 2: `Get-PpeLinkDataFinOpsTable` (consistent with decided `Get-PpeLinkData`; spells out Finance & Operations instead of abbreviating FnO; longest at 26 chars), `Get-PpeDataLinkFnOTable` (user's earlier words; revives the LinkData-vs-DataLink order question), keep `Get-PpeFnOTable` (zero churn; already ERP-sensible — "Finance and operations tables" is the MS Learn term; but says nothing about Link-data membership). Note the asymmetry this round surfaces: the catalog source (Athena `fnoTables`) is unproven everywhere, while *linked* FnO tables are already visible via `entitysource=1` profile entities.
 
 ## Naming convention question (open)
 
