@@ -161,6 +161,13 @@
 		, 'Get-PpeOdataEntity'
 		, 'Get-PpeOperation'
 		, 'Get-PpeCustomApi'
+		, 'Get-PpeDataLakeFolder'
+		, 'Get-PpeFnOTable'
+		, 'Get-PpeLakeDetail'
+		, 'Get-PpeSynapseExternalTable'
+		, 'Get-PpeSynapseLinkProfile'
+		, 'Get-PpeSynapseLinkTable'
+		, 'Get-PpeSynapseLinkTableState'
 
 		, 'Get-PpePublisher'
 
