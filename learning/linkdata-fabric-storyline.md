@@ -21,6 +21,23 @@ Read top to bottom: the order a discovery flow needs.
 | 6 | Show existing Fabric links — what links exist, what they contain, shortcut state | partly `Get-PpeSynapseLinkProfile` (`LinkedToFabric` flag) | `Get-PpeDataLinkProfile` | shared (profile part) | **gap (partly)** — shortcut-level membership unconfirmed, needs lake-enabled env |
 | 7 | Show the lake folders behind it — container, CDM path, attached databases | `Get-PpeDataLakeFolder` | — | ? | **PARKED — wait until Fabric relevance is confirmed** |
 
+## Recon findings — Fabric-linked env (2026-12-06, sanitized package from partner thread)
+
+Dataverse gives full coverage; Athena returned HTTP 500 with empty body on **every** endpoint **even though this env is Fabric-linked** (active sync today). So the 500s are an auth/request problem on our side, not "no lake". Athena cmdlets stay unvalidated.
+
+- **Two profiles**: classic `cds_*` (`LinkedToFabric:false`, no Delta/incremental) and `CDS2_*` (`LinkedToFabric:true`, `EnabledForDeltaLake:true`, `EnabledForIncrementalUpdate:true`). The Fabric link **is** a `synapselinkprofile`.
+- **Lake folder flags it**: the `cds2_workspace` folder carries `extendedproperties = {"IsActiveFabricProfile":true}`. 20 folders total; only `cds2_workspace` has a `synapsedatabase` (named `cds2_workspace`, with `workspacename`, `serverlesssqlendpoint`, `lakehouseid`).
+- **External states are the FnO/Fabric table sync**: rows for standard FnO tables (`custtable` 13k rows, synced today; `ledgerchartofaccounts`) carry `entityname`, `tablestate`, `tablestatev2`, `trinostate`, `lakehouseshortcutstate`, `lastsyncstate`, `recordcount`, `lastsynchronizedon`, `synapsedatabasename`, `synapseworkspacename` + expanded `datalakefolder`. All fields our `Get-PpeSynapseExternalTable` projects — validated.
+- **Profile entities**: 126 total (our nextLink pagination was the right call — gert only had 5). `entitysource=1` marks FnO-sourced tables (e.g. `mainaccount`) vs `0` for Dataverse. Our `EntitySource` output covers the split.
+- `$top=0` returns 400 ("Invalid value for $top") — use `$count=true&$top=1` for counts (our cmdlets never use `$top=0`; note for future recon scripts).
+- Schedules: `Snapshot` (type 0, 240 min) on classic profile, `IncrementalUpdate` (type 1, 15 min) on Fabric profile — no cmdlet yet, low priority gap.
+
+## Naming impact (for the step-2 decision)
+
+- The Fabric link is fully visible in Dataverse: profile flag + folder flag + external-state rows. That strengthens `Get-PpeFabricProfile` (the link **is** a profile) and the step 2+6 merge case (one cmdlet over profiles + members).
+- `Get-PpeLakeDetail` (Athena `lakedetails`) remains the only source for lakehouse info — but is unproven until the Athena auth problem is cracked (browser capture of a working Link-data page, or corrected audience/headers).
+- Proposed small code change (no signature impact — output properties only): parse `extendedproperties` JSON in `Get-PpeSynapseLinkProfile` into computed `LinkedToFabric`, `DeltaLakeEnabled`, `IncrementalEnabled` flags so Fabric vs classic is visible in the table view. Awaiting go-ahead with the naming decision.
+
 ## Naming convention question (open)
 
 User leaning: `PpeDataLink*` as the overall convention for cmdlets that have to do with Data Link **when talking about Fabric** (e.g. `Get-PpeDataLinkProfile`, `Get-PpeDataLinkFnOTable`, `Get-PpeDataLinkDataverseTable`), while the island-service detail cmdlets may keep `PpeFabric*` names (`Get-PpeFabricLink` / `Get-PpeFabricConnection` / `Get-PpeFabricDetail` for step 2 — to be iterated here).
