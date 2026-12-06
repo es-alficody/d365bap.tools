@@ -53,6 +53,9 @@ Follow-up: step-6 `DataLinkProfile` idea now has inconsistent word order (`LinkD
 ### Round 2 — step 4 candidates (DECIDED: `Get-PpeLinkDataFinOpsTable`, full ERP term over the `FnO` abbreviation)
 ERP lens, same as step 2: `Get-PpeLinkDataFinOpsTable` (consistent with decided `Get-PpeLinkData`; spells out Finance & Operations instead of abbreviating FnO; longest at 26 chars), `Get-PpeDataLinkFnOTable` (user's earlier words; revives the LinkData-vs-DataLink order question), keep `Get-PpeFnOTable` (zero churn; already ERP-sensible — "Finance and operations tables" is the MS Learn term; but says nothing about Link-data membership). Note the asymmetry this round surfaces: the catalog source (Athena `fnoTables`) is unproven everywhere, while *linked* FnO tables are already visible via `entitysource=1` profile entities.
 
+### Round 1 — step 5 candidates (active)
+ERP lens, same as steps 2/4: `Get-PpeLinkDataTable` (family-consistent; ERP-correct word "tables", sidestepping the DMF "data entities" collision; short; new thin wrapper to maintain), `Get-PpeDataLinkDataverseTable` (user's earlier words; fully explicit at 29 chars; revives the LinkData-vs-DataLink order question), keep `Get-PpeOdataEntity` (zero churn; proven; already does the catalog job — but says nothing about Link data and "entity" collides with F&O data entities in ERP heads). Unlike step 4, the catalog leg here is proven Dataverse reads; only the linked-set join is future work.
+
 ## Naming convention question (open)
 
 User leaning: `PpeDataLink*` as the overall convention for cmdlets that have to do with Data Link **when talking about Fabric** (e.g. `Get-PpeDataLinkProfile`, `Get-PpeDataLinkFnOTable`, `Get-PpeDataLinkDataverseTable`), while the island-service detail cmdlets may keep `PpeFabric*` names (`Get-PpeFabricLink` / `Get-PpeFabricConnection` / `Get-PpeFabricDetail` for step 2 — to be iterated here).

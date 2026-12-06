@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 5: Dataverse table cmdlet choice · Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f5f5; --ink: #2d3142; --muted: #4f5d75; --soft: #5a6580;
+      --accent: #bf4520; --accent-tint: rgba(191,69,32,0.08); --link: #2e5aa8;
+      --sans: 'Geist', system-ui, sans-serif; --serif: 'Instrument Serif', serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    .frame { width: 100%; max-width: 1200px; }
+    .eyebrow { margin-bottom: 0.5rem; color: var(--muted); font: 500 0.66rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; }
+    h1 { margin-bottom: 1.5rem; color: var(--ink); font: 400 clamp(1.5rem, 2.4vw + 0.75rem, 2rem)/1.15 var(--serif); letter-spacing: -0.02em; }
+    .scroll { overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 870px; }
+    .node-title { fill: var(--ink); font: 600 12px var(--sans); text-anchor: middle; }
+    .node-sub { fill: var(--muted); font: 400 9px var(--mono); text-anchor: middle; }
+    .tag-text { font: 500 7px var(--mono); text-anchor: middle; letter-spacing: 0.08em; }
+    .zone-label { fill: var(--soft); font: 500 7px var(--mono); text-anchor: middle; letter-spacing: 0.14em; }
+    .arrow-label { font: 400 8px var(--mono); fill: #4f5d75; text-anchor: middle; letter-spacing: 0.06em; }
+    .legend-text { fill: var(--muted); font: 400 8.5px var(--sans); }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Link data · Ppe cmdlets</p>
+    <h1>Step 5 — Dataverse tables</h1>
+
+    <div class="scroll">
+    <svg viewBox="0 0 870 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="step5-title step5-desc">
+      <title id="step5-title">Step 5: Dataverse table cmdlet choice</title>
+      <desc id="step5-desc">Three ERP-worded candidates for the step-5 Dataverse-table cmdlet: the EntityDefinitions catalog is proven, while joining already-linked tables is still a cross-check.</desc>
+      <defs>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="0.8" fill="rgba(45,49,66,0.10)"/></pattern>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arr-accent" markerWidth="6" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+      </defs>
+      <rect width="870" height="500" fill="#f5f5f5"/>
+      <rect width="870" height="500" fill="url(#dots)"/>
+
+      <!-- Zones (drawn before arrows and nodes) -->
+      <rect x="40" y="80" width="250" height="200" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="115" y="84" width="100" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="165" y="93" class="zone-label">DATAVERSE · PROVEN</text>
+
+      <!-- Arrows first (behind boxes) -->
+      <path d="M244,148 H590 Q598,148 598,156 V166 Q598,174 606,174 H620" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arr)"/>
+      <path d="M244,232 H590 Q598,232 598,224 V198 Q598,190 606,190 H620" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+      <path d="M705,226 V260" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arr-accent)"/>
+      <rect x="393" y="212" width="64" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="417" y="221" class="arrow-label">CROSS-CHECK</text>
+
+      <!-- Node: EntityDefinitions catalog -->
+      <rect x="64" y="116" width="180" height="64" rx="6" fill="#f5f5f5"/>
+      <rect x="64" y="116" width="180" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <rect x="68" y="120" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="80" y="129" fill="#2d3142" class="tag-text">TBL</text>
+      <text x="154" y="148" class="node-title">EntityDefinitions</text>
+      <text x="154" y="166" class="node-sub">table metadata catalog</text>
+
+      <!-- Node: linked Dataverse tables -->
+      <rect x="64" y="200" width="180" height="64" rx="6" fill="#f5f5f5"/>
+      <rect x="64" y="200" width="180" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <rect x="68" y="204" width="24" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="80" y="213" fill="#2d3142" class="tag-text">TBL</text>
+      <text x="154" y="232" class="node-title">profileentities</text>
+      <text x="154" y="250" class="node-sub">entitysource = 0</text>
+
+      <!-- Node: the cmdlet decision (focal) -->
+      <rect x="620" y="150" width="210" height="76" rx="6" fill="#f5f5f5"/>
+      <rect x="620" y="150" width="210" height="76" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <rect x="624" y="154" width="28" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/>
+      <text x="638" y="163" fill="#bf4520" class="tag-text">CMD</text>
+      <text x="725" y="182" class="node-title">Name the cmdlet</text>
+      <text x="725" y="196" class="node-sub">Get-PpeLinkDataTable</text>
+      <text x="725" y="208" class="node-sub">Get-PpeDataLinkDataverseTable</text>
+      <text x="725" y="220" class="node-sub">Get-PpeOdataEntity (keep)</text>
+
+      <!-- Node: output -->
+      <rect x="620" y="260" width="170" height="64" rx="6" fill="#f5f5f5"/>
+      <rect x="620" y="260" width="170" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <rect x="624" y="264" width="28" height="12" rx="2" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+      <text x="638" y="273" fill="#2d3142" class="tag-text">OUT</text>
+      <text x="705" y="292" class="node-title">Dataverse catalog</text>
+      <text x="705" y="310" class="node-sub">linkable tables</text>
+
+      <!-- Legend strip -->
+      <line x1="40" y1="444" x2="830" y2="444" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="460" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+      <rect x="40" y="468" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+      <text x="60" y="476" class="legend-text">Focal</text>
+      <rect x="120" y="468" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="140" y="476" class="legend-text">Dataverse tables</text>
+      <rect x="290" y="468" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="310" y="476" class="legend-text">Result object</text>
+      <line x1="436" y1="473" x2="460" y2="473" stroke="#4f5d75" stroke-width="1" marker-end="url(#arr)"/>
+      <text x="468" y="476" class="legend-text">Proven read</text>
+      <line x1="568" y1="473" x2="592" y2="473" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+      <text x="600" y="476" class="legend-text">Cross-check</text>
+      <line x1="700" y1="473" x2="724" y2="473" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arr-accent)"/>
+      <text x="732" y="476" class="legend-text">Decision output</text>
+    </svg>
+    </div>
+  </main>
+</body>
+</html>
