@@ -17,7 +17,7 @@ Read top to bottom: the order a discovery flow needs.
 | 2 | Show the lake connection — is a lake attached, which one, lakehouse info | `Get-PpeLinkData` (renamed from `Get-PpeLakeDetail`; file+function+examples+manifest, no signature change) | fabric-only | exists, renamed — **DECIDED** |
 | 3 | Show the Fabric target — workspace/capacity, migration status, eligible or not | — (gap: `fabric/workspaces`, `fabricShortcutMigration/eligibility`, `…/status`, `…/getclientidfromep` observed) | `Get-PpeFabricInstance` (or similar) | fabric-only | gap — **PARKED to a separate conversation** |
 | 4 | List linkable Finance & Ops tables — what FnO tables can go into the link | `Get-PpeLinkDataFinOpsTable` (renamed from `Get-PpeFnOTable`; ERP-full `FinOps` suffix, consistent with decided `Get-PpeLinkData`) | ✅ shared | exists — **DECIDED** |
-| 5 | List linkable Dataverse tables — what Dataverse tables can go into the link | `Get-PpeOdataEntity` | `Get-PpeDataLinkDataverseTable` | ✅ shared | exists — pending same decision; note: generic cmdlet, decide wrap vs reuse |
+| 5 | List linkable Dataverse tables — what Dataverse tables can go into the link | `Get-PpeDataLinkDataverseTable` (new; ERP word "tables" sidesteps the DMF data-entity collision) | ✅ shared | exists — **DECIDED** |
 | 6 | Show existing Fabric links — what links exist, what they contain, shortcut state | partly `Get-PpeSynapseLinkProfile` (`LinkedToFabric` flag) | `Get-PpeDataLinkProfile` | shared (profile part) | **gap (partly)** — shortcut-level membership unconfirmed, needs lake-enabled env |
 | 7 | Show the lake folders behind it — container, CDM path, attached databases | `Get-PpeDataLakeFolder` | — | ? | **PARKED — wait until Fabric relevance is confirmed** |
 
@@ -53,7 +53,7 @@ Follow-up: step-6 `DataLinkProfile` idea now has inconsistent word order (`LinkD
 ### Round 2 — step 4 candidates (DECIDED: `Get-PpeLinkDataFinOpsTable`, full ERP term over the `FnO` abbreviation)
 ERP lens, same as step 2: `Get-PpeLinkDataFinOpsTable` (consistent with decided `Get-PpeLinkData`; spells out Finance & Operations instead of abbreviating FnO; longest at 26 chars), `Get-PpeDataLinkFnOTable` (user's earlier words; revives the LinkData-vs-DataLink order question), keep `Get-PpeFnOTable` (zero churn; already ERP-sensible — "Finance and operations tables" is the MS Learn term; but says nothing about Link-data membership). Note the asymmetry this round surfaces: the catalog source (Athena `fnoTables`) is unproven everywhere, while *linked* FnO tables are already visible via `entitysource=1` profile entities.
 
-### Round 1 — step 5 candidates (active)
+### Round 1 — step 5 candidates (DECIDED: `Get-PpeDataLinkDataverseTable`, user's pick — fully explicit; note it breaks the LinkData ordering, which now pairs it with a step-6 `DataLinkProfile`)
 ERP lens, same as steps 2/4: `Get-PpeLinkDataTable` (family-consistent; ERP-correct word "tables", sidestepping the DMF "data entities" collision; short; new thin wrapper to maintain), `Get-PpeDataLinkDataverseTable` (user's earlier words; fully explicit at 29 chars; revives the LinkData-vs-DataLink order question), keep `Get-PpeOdataEntity` (zero churn; proven; already does the catalog job — but says nothing about Link data and "entity" collides with F&O data entities in ERP heads). Unlike step 4, the catalog leg here is proven Dataverse reads; only the linked-set join is future work.
 
 ## Naming convention question (open)

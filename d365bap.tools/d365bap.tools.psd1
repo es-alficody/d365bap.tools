@@ -162,6 +162,7 @@
 		, 'Get-PpeOperation'
 		, 'Get-PpeCustomApi'
 		, 'Get-PpeDataLakeFolder'
+		, 'Get-PpeDataLinkDataverseTable'
 		, 'Get-PpeLinkData'
 		, 'Get-PpeLinkDataFinOpsTable'
 		, 'Get-PpeSynapseExternalTable'
