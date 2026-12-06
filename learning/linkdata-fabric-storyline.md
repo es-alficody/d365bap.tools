@@ -38,6 +38,16 @@ Dataverse gives full coverage; Athena returned HTTP 500 with empty body on **eve
 - `Get-PpeLakeDetail` (Athena `lakedetails`) remains the only source for lakehouse info — but is unproven until the Athena auth problem is cracked (browser capture of a working Link-data page, or corrected audience/headers).
 - Proposed small code change (no signature impact — output properties only): parse `extendedproperties` JSON in `Get-PpeSynapseLinkProfile` into computed `LinkedToFabric`, `DeltaLakeEnabled`, `IncrementalEnabled` flags so Fabric vs classic is visible in the table view. Awaiting go-ahead with the naming decision.
 
+## Naming rounds (step 2)
+
+### Round 1 — rejected by user: Link / Profile / Detail
+Reason: for technical super-users, names must make sense from the ERP landscape — not internal API names. (`Get-PpeFabricLink`, `Get-PpeFabricProfile`, `Get-PpeFabricDetail` all framed the platform side, not the ERP admin's mental model.)
+
+### Round 2 — ERP-vocabulary candidates (active)
+- `Get-PpeDataLink` — "Show the data link." The portal concept's own word; shortest; family potential with a step-6 `DataLinkProfile` (links → link details, like Solution → SolutionHistory). Open: PPAC "Data Link" wording unverified (web search inconclusive); singular is ambiguous when an env carries both Synapse and Fabric links (fpm-prod has both).
+- `Get-PpeLakeLink` — "Show the lake link." Lake = the ERP person's word for where data lands (ADLS then, OneLake now); no vendor jargon to age out. Risk: Fabric purists read shortcuts, not a lake link; says nothing Fabric-specific to a Fabric-first audience.
+- `Get-PpeEntityStoreLink` — "Show the entity-store link." Entity store is the ERP super-user's native concept (in-box operational store, Power BI direct); this link family is its successor. Risks: longest name; confusion with the legacy in-box Entity Store now being retired; means nothing to Fabric-only newcomers.
+
 ## Naming convention question (open)
 
 User leaning: `PpeDataLink*` as the overall convention for cmdlets that have to do with Data Link **when talking about Fabric** (e.g. `Get-PpeDataLinkProfile`, `Get-PpeDataLinkFnOTable`, `Get-PpeDataLinkDataverseTable`), while the island-service detail cmdlets may keep `PpeFabric*` names (`Get-PpeFabricLink` / `Get-PpeFabricConnection` / `Get-PpeFabricDetail` for step 2 — to be iterated here).
