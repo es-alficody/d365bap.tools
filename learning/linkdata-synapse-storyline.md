@@ -13,6 +13,8 @@ Shared cmdlets (`Get-BapEnvironment`, FnO catalog, Dataverse tables, profile) ta
 | 4 | Show FnO external tables — per-lake sync state | `Get-PpeSynapseExternalTable` (`-LakeName` filter, e.g. `cds2_*`) | catalog shared (`Get-PpeFnOTable`) | 0 rows (no FnO link on the test env) |
 | 5 | Show the lake folders — container, CDM path, attached databases | `Get-PpeDataLakeFolder` | ? (parked on Fabric side) | 16 folders |
 
+Discovery path diagram: [linkdata-synapse-discovery.html](linkdata-synapse-discovery.html) — the call order above, zero to full overview.
+
 ## To iterate later
 
 - Concept names per step (same treatment as Fabric file).

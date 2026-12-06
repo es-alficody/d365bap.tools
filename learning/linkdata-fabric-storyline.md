@@ -21,6 +21,8 @@ Read top to bottom: the order a discovery flow needs.
 | 6 | Show existing Fabric links — what links exist, what they contain, shortcut state | partly `Get-PpeSynapseLinkProfile` (`LinkedToFabric` flag) | `Get-PpeLinkDataProfile` | shared (profile part) | **gap (partly)** — shortcut-level membership unconfirmed, needs lake-enabled env |
 | 7 | Show the lake folders behind it — container, CDM path, attached databases | `Get-PpeDataLakeFolder` | — | ? | **PARKED — wait until Fabric relevance is confirmed** |
 
+Discovery path diagram: [linkdata-fabric-discovery.html](linkdata-fabric-discovery.html) — the call order above, zero to full overview.
+
 ## Recon findings — Fabric-linked env (2026-12-06, sanitized package from partner thread)
 
 Dataverse gives full coverage; Athena returned HTTP 500 with empty body on **every** endpoint **even though this env is Fabric-linked** (active sync today). So the 500s are an auth/request problem on our side, not "no lake". Athena cmdlets stay unvalidated.
